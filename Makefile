@@ -22,11 +22,15 @@ ifeq ($(CONTAINER_RUNTIME),)
 $(error npm is not installed and no container runtime (podman/docker) was found — install one of them)
 endif
 
-# Rootless podman maps the container's root to the host user, so bind-mounted
-# files keep the right ownership. Rootful docker does not, so run as the host
-# user there to avoid root-owned files in the working tree.
+# A rootless runtime (rootless podman or rootless docker) maps the container's
+# root to the host user, so bind-mounted files keep the right ownership; running
+# as the host uid there would map to an unprivileged subordinate uid that cannot
+# write to the repo. Rootful docker does not remap, so run as the host user
+# there to avoid root-owned files in the working tree.
 ifeq ($(findstring podman,$(CONTAINER_RUNTIME)),)
+ifeq ($(findstring rootless,$(shell $(CONTAINER_RUNTIME) info --format '{{.SecurityOptions}}' 2>/dev/null)),)
 CONTAINER_USER := --user $(shell id -u):$(shell id -g) -e HOME=/tmp -e npm_config_cache=/tmp/.npm
+endif
 endif
 
 # Attach a TTY only when one is present (keeps `make build` working in CI).
@@ -60,20 +64,25 @@ $(IMAGE_STAMP): Dockerfile
 	@touch $@
 endif
 
-node_modules: $(IMAGE_STAMP) package.json package-lock.json
+# npm writes node_modules/.package-lock.json on every successful install, so it
+# is a reliable marker: a missing, emptied or half-installed node_modules has
+# no such file (or an old one), which triggers a fresh install.
+NODE_MODULES := node_modules/.package-lock.json
+
+$(NODE_MODULES): $(IMAGE_STAMP) package.json package-lock.json
 	$(NPM) install
-	@touch node_modules
+	@touch $@
 
-install: node_modules ## Install dependencies
+install: $(NODE_MODULES) ## Install dependencies
 
-dev: node_modules ## Start dev server at localhost:4321
+dev: $(NODE_MODULES) ## Start dev server at localhost:4321
 ifdef USE_CONTAINER
 	$(CONTAINER_RUN) -p 4321:4321 $(IMAGE) npm run dev
 else
 	npm run dev
 endif
 
-build: node_modules ## Build site to ./dist/
+build: $(NODE_MODULES) ## Build site to ./dist/
 	$(NPM) run build
 
 preview: build ## Preview the built site locally
@@ -83,7 +92,7 @@ else
 	npm run preview
 endif
 
-test: node_modules ## Run e2e tests (CI uses the Playwright image; locally needs Chromium: npx playwright install --with-deps chromium)
+test: $(NODE_MODULES) ## Run e2e tests (CI uses the Playwright image; locally needs Chromium: npx playwright install --with-deps chromium)
 	$(NPM) test
 
 lint-prose: $(IMAGE_STAMP) ## Spell- and style-check content with Vale

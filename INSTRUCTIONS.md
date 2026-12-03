@@ -63,8 +63,13 @@ env var in `.github/workflows/link-check.yml`.
 The container bind-mounts the repo (so edits and `node_modules` live on the
 host as usual) and forwards the Astro dev/preview server on port **4321**
 (the Makefile sets `ASTRO_HOST=1` so `astro.config.mjs` binds it to all
-interfaces). Rootless podman keeps host file ownership automatically; under
-rootful docker the container runs as the host user for the same reason. The
+interfaces). A rootless runtime (rootless podman or rootless docker, detected
+via `info`) keeps host file ownership automatically; under rootful docker the
+container runs as the host user for the same reason. Passing `--user` to a
+rootless runtime would break this, mapping to an unprivileged subordinate uid
+that cannot write to the repo. Dependencies reinstall whenever
+`node_modules/.package-lock.json` is missing or older than `package.json` /
+`package-lock.json`, so deleting `node_modules` is enough to force a reinstall. The
 image rebuilds automatically when the `Dockerfile` changes (tracked via a
 `.image.stamp` file); `touch Dockerfile` forces a rebuild.
 
