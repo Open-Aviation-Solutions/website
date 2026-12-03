@@ -4,7 +4,6 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import starlightBlog from 'starlight-blog';
 import sitemap from '@astrojs/sitemap';
-import remarkSmartypants from 'remark-smartypants';
 import { siteInfo, organizationJsonLd } from './src/site-info';
 
 const ogImageUrl = `${siteInfo.url}${siteInfo.ogImage}`;
@@ -16,9 +15,6 @@ export default defineConfig({
 	// container (the Makefile sets ASTRO_HOST=1) so the port is reachable from
 	// the host. A normal `npm run dev` on the host keeps the default localhost bind.
 	server: process.env.ASTRO_HOST ? { host: true } : {},
-	markdown: {
-		remarkPlugins: [remarkSmartypants],
-	},
 	integrations: [
 		starlight({
 			// Fail the build on broken internal links and missing heading anchors.
