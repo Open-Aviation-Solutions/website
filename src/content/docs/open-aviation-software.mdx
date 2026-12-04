@@ -3,25 +3,28 @@ title: Open Aviation Software
 description: Free, open-source software libraries that model aircraft, pilots and flights against ICAO standards and national regulation — the shared foundation for logbooks, currency trackers and other aviation-related apps.
 ---
 
+import { Image } from 'astro:assets';
+import pilotLogbookScreenshot from '../../assets/pilot-logbook-au.png';
+
 Digital logbooks, training-and-currency trackers, flight-planning tools — almost every aviation-related application needs the same underlying plumbing. At their core, they all interact with the basic data of the aviation domain such as aircraft, flights, and pilots. Today each app reinvents that core from scratch, sometimes getting regulatory detail subtly wrong in the process.
 
 I'm working on a foundation of **open-source libraries for aviation software**: the shared building blocks those apps need but shouldn't each have to write themselves.
 
-## A standards-based core
+## Proving them with real applications
 
-At the centre is a small, standards-based core that models the things every aviation application talks about — **aircraft, pilots, and flights** — described in the international vocabulary defined by [ICAO](https://www.icao.int/). Using a shared, standards-based vocabulary means the same data means the same thing anywhere in the world: an aircraft type or a flight described by one app is understood the same way by the next.
+<Image
+  src={pilotLogbookScreenshot}
+  alt="Pilot Logbook AU on a phone: totals for recent, pilot-in-command, night and instrument hours, and the privileges the pilot's licence, checks and recency allow — current by day under the VFR, 25 days left at night under the VFR, and not current under the IFR"
+  width={272}
+  densities={[1, 2]}
+  style="float: right; width: 40%; max-width: 272px; height: auto; margin: 0.5rem 0 1rem 1.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;"
+/>
 
-Around that core sit **country-specific layers**, starting with an Australian one built on [CASA's](https://www.casa.gov.au/) regulations. These add the national detail a real application actually needs — how a given aircraft maps to a licence category, what a particular pilot's currency allows them to fly — without polluting the international core with one country's rules. New countries can be added as their own layers over the same foundation.
+Libraries like these are only as good as the applications they make possible, so I'm building a couple of apps on top of them — each useful in its own right, and each a demonstration of what the libraries can do.
 
-## Built as a faithful model of the real world
+The first is **Pilot Logbook AU**, a logbook for Australian pilots, which records each flight in ICAO's terms and checks it against CASA's rules. I plan to release it on Google Play and the App Store, and I'll write more about it here soon.
 
-The libraries are shaped by **Domain-Driven Design** and **Clean Architecture**. That standards-based core is, in DDD terms, a *shared kernel* — a carefully agreed slice of the domain model that every application depends on in common. The domain — the actual rules of aviation, drawn from ICAO standards and national regulation — sits at the heart of the code, insulated from databases, frameworks, and user interfaces. The software can then read as a faithful model of the real world without being buried in technical machinery.
-
-That structure does real work:
-
-- **The code stays understandable.** The domain knowledge is encoded explicitly and the boundaries between layers are clear, so the code is easier for humans to reason about and build upon.
-- **Human and AI collaboration stays productive.** Those same clear boundaries make the code easy to hand to a generative-AI assistant, which can contribute meaningfully within the well-drawn lines rather than blurring them. Clean architecture and Domain Driven Design turn out to be excellent fits for keeping that collaboration productive instead of accreting complexity.
-- **Apps interoperate cleanly.** When two apps build on the same core and refer to the same aircraft, pilots, and flights by shared identity, a logbook and a training system can describe the same flight without duplicating it or disagreeing about it.
+The second will be an app for **instructors and flight schools** to manage competency-based training and assessment. Looking at the same flights, pilots and aircraft from a training organisation's point of view, rather than an individual pilot's, will test where the libraries' boundaries sit and help generalise them before their first stable release.
 
 ## Why it matters
 
@@ -29,8 +32,54 @@ Anyone building an aviation product can start from **correct, regulation-aware b
 
 For organisations investing in aviation-related software development, that means custom software tooling becomes meaningfully cheaper and more reliable to build.
 
+## Built as a faithful model of the real world
+
+The libraries are shaped by **Domain-Driven Design** and **Clean Architecture**. Their standards-based core is, in DDD terms, a *shared kernel* — a carefully agreed slice of the domain model that every application depends on in common. The domain — the actual rules of aviation, drawn from ICAO standards and national regulation — sits at the heart of the code, insulated from databases, frameworks, and user interfaces. The software can then read as a faithful model of the real world without being buried in technical machinery.
+
+That structure does real work:
+
+- **The code stays understandable.** The domain knowledge is encoded explicitly and the boundaries between layers are clear, so the code is easier for humans to reason about and build upon.
+- **Human and AI collaboration stays productive.** Those same clear boundaries make the code easy to hand to a generative-AI assistant, which can contribute meaningfully within the well-drawn lines rather than blurring them. Clean architecture and Domain Driven Design turn out to be excellent fits for keeping that collaboration productive instead of accreting complexity.
+- **Apps interoperate cleanly.** When two apps build on the same core and refer to the same aircraft, pilots, and flights by shared identity, a logbook and a training system can describe the same flight without duplicating it or disagreeing about it.
+
+## A standards-based core
+
+At the centre is a small, standards-based core that models the things every aviation application talks about — **aircraft, pilots, and flights** — described in the international vocabulary defined by [ICAO](https://www.icao.int/). Using a shared, standards-based vocabulary means the same data means the same thing anywhere in the world: an aircraft type or a flight described by one app is understood the same way by the next.
+
+Around that core sit **country-specific layers**, starting with an Australian one built on [CASA's](https://www.casa.gov.au/) regulations. These add the national detail a real application actually needs — how a given aircraft maps to a licence category, what a particular pilot's currency allows them to fly — without polluting the international core with one country's rules. New countries can be added as their own layers over the same foundation.
+
+## The libraries
+
+The libraries are written in [Rust](https://www.rust-lang.org/) and published within the Rust ecosystem. Each has its own repository and documentation, linked below. They stack in layers, each building on the ones beneath it.
+
+### `icao-shared-kernel`
+
+The international core: the concepts ICAO defines the same way for every country. That covers an aircraft's type designator and registration marks, a pilot's licence and the titles held under it, the capacity a pilot serves in on a flight, a flight between two aerodromes and the flight rules it was flown under, and the flight simulation training devices a session can be flown on.
+
+Each concept is a type that can't hold an invalid value — a malformed aircraft type designator or aerodrome location indicator is refused when it's created — so code built on it doesn't have to check it again. Each rule names the ICAO Annex or Document it comes from.
+
+[GitHub repository](https://github.com/open-aviation-solutions/icao-shared-kernel) · [Documentation](https://docs.rs/icao-shared-kernel)
+
+### `logbook-shared-kernel`
+
+The part of a pilot's logbook that every country agrees on. ICAO's Annex 1 defines the terms a logbook records — flight time, instrument time, night, pilot-in-command, co-pilot, dual instruction, solo and so on — and each licensing authority adds to them, narrows them and checks them under its own regulations.
+
+This library holds that common logbook entry, along with the interface through which an authority supplies its own rules: which entries count, what an aircraft counts as, the recency and currency requirements a pilot must meet, and the extra questions it asks about a flight. A logbook built on it has no one country's rules built in; they're supplied to it.
+
+[GitHub repository](https://github.com/open-aviation-solutions/logbook-shared-kernel) · [Documentation](https://docs.rs/logbook-shared-kernel)
+
+### `au-casa`
+
+The Australian layer, built on Part 61 of CASA's Civil Aviation Safety Regulations 1998 (CASR). It classifies an aircraft into its Part 61 category and class, along with any design features that need an endorsement (such as a tailwheel undercarriage). It decides whether time in a flight simulation training device counts under Part 61, and maps ICAO's titles of licence to the licences and ratings CASA issues. It also implements the logbook interface for CASA: the recency and currency requirements for flight reviews, instrument proficiency checks, instrument and night VFR recent experience and carrying passengers, CASA's own totals, and the questions CASA's rules ask about a flight. Each rule names the regulation it comes from.
+
+[GitHub repository](https://github.com/open-aviation-solutions/au-casa) · [Documentation](https://docs.rs/au-casa)
+
+### What they aren't
+
+None of these libraries is the regulations. They follow ICAO's and CASA's terms and cite the source of each rule so that a pilot's records can be validated, classified and named, but they don't reproduce, replace or interpret the regulations with any authority. Nothing in them changes a pilot's own responsibility for what they log and what they fly.
+
 ## Status
 
-These libraries are in development and haven't been published yet. I want to demonstrate their usefulness with some example applications before publishing. When they are ready, they'll be free and open-source, with each repository carrying its own licence — see the [licensing page](/licensing/) for how that works across Open Aviation Solutions projects.
+The libraries are published on crates.io and are free and open-source under the Mozilla Public License 2.0 — see the [licensing page](/licensing/) for how licensing works across Open Aviation Solutions projects. They're early `0.x` releases: their APIs still change between minor versions as the design settles, and I don't plan a stable version 1 until both apps have shaped them. Each repository's README explains how to depend on it, and its issues list the work still to do.
 
-[Contact me](/contact/) if you'd like to be notified when these are available, if you're building something that could use them, or if you're interested in sponsoring their development.
+To report a problem or propose a change, open an issue in the relevant repository. [Contact me](/contact/) if you're building something that could use them, or if you're interested in sponsoring their development.

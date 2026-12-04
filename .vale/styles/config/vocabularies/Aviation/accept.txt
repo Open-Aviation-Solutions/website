@@ -26,6 +26,7 @@ carb
 flapless
 kneeboard
 (?i)pitot
+(?i)tailwheel
 unstall
 waypoints?
 
@@ -52,6 +53,7 @@ walkthrough
 
 # Project tooling (proper names — capitalised only)
 (?i)astro
+APIs?
 CLI
 composable
 draggable

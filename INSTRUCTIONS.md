@@ -63,8 +63,13 @@ env var in `.github/workflows/link-check.yml`.
 The container bind-mounts the repo (so edits and `node_modules` live on the
 host as usual) and forwards the Astro dev/preview server on port **4321**
 (the Makefile sets `ASTRO_HOST=1` so `astro.config.mjs` binds it to all
-interfaces). Rootless podman keeps host file ownership automatically; under
-rootful docker the container runs as the host user for the same reason. The
+interfaces). A rootless runtime (rootless podman or rootless docker, detected
+via `info`) keeps host file ownership automatically; under rootful docker the
+container runs as the host user for the same reason. Passing `--user` to a
+rootless runtime would break this, mapping to an unprivileged subordinate uid
+that cannot write to the repo. Dependencies reinstall whenever
+`node_modules/.package-lock.json` is missing or older than `package.json` /
+`package-lock.json`, so deleting `node_modules` is enough to force a reinstall. The
 image rebuilds automatically when the `Dockerfile` changes (tracked via a
 `.image.stamp` file); `touch Dockerfile` forces a rebuild.
 
@@ -90,6 +95,35 @@ The interactive learning components themselves are not embedded on this site. Th
 This site represents a one-person operation. Use "I" rather than "we" when referring to the company or its work — transparency about the solo nature of the project is core to the ethos. "We" is fine when referring to the broader community of pilots or learners (e.g. "we all want safer skies").
 
 Do not append Unicode arrows (→, ➜, etc.) to link text. Plain link text is sufficient; the underline already signals the link.
+
+## Images
+
+Use only images this project owns or that are openly licensed for commercial
+use: screenshots of Open Aviation Solutions' own apps, components and
+briefings, or the owner's own photos.
+
+Don't use screenshots of commercial flight simulators. This site belongs to a
+business (the footer carries its trading name and ABN), so it counts as
+commercial use:
+
+- **Microsoft Flight Simulator**: Microsoft's
+  [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules)
+  allow screenshots only for personal, non-commercial use. They say that using
+  game content to promote "a commercial venture (even just a commercial
+  website)" needs Microsoft's permission, which it has not given anyone. Most
+  aircraft and liveries are also third-party add-ons, which those rules can't
+  license.
+- **X-Plane**: the licence forbids distributing its artwork without Laminar
+  Research's permission, and there is no current official screenshot policy.
+
+A simulator showing incidentally on a screen in the owner's own photo of a
+setup is a different matter from publishing a screenshot of it.
+
+Homepage card images live in `src/assets/home/` and are shown as a band across
+the top of each card (`src/components/FeatureCard.astro`, a 2.9:1 shape that
+fades out towards the bottom). Crop each image so its interesting part sits in
+the upper half, and provide it at least 1200px wide so it stays sharp on
+high-density screens.
 
 ## Commit style
 

@@ -166,7 +166,10 @@ if (image) {
 			.hero {
 				grid-template-columns: 7fr 4fr;
 				gap: 3%;
-				padding-block: clamp(2.5rem, calc(1rem + 10vmin), 10rem);
+				/* Room above the lockup, but little below it: the homepage's cards
+				   follow the tagline directly, with no action buttons between. */
+				padding-top: clamp(2.5rem, calc(1rem + 10vmin), 10rem);
+				padding-bottom: 1rem;
 				/* Larger lockup so the width-matched tagline lands around 18px. */
 				--title-size: clamp(4.25rem, calc(2rem + 3vw), 5rem);
 			}
