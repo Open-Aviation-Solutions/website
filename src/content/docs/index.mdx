@@ -5,34 +5,28 @@ template: splash
 hero:
   title: 'Open Aviation <span style="color:var(--sl-color-accent-high)">Solutions</span>'
   tagline: Improving pilot safety with open training resources and open-source tooling.
-  actions:
-    - text: Explore the learning components
-      link: /open-aviation-components/
-      icon: right-arrow
-    - text: View the briefings
-      link: /open-aviation-briefings/
-      icon: right-arrow
 ---
 
 import { CardGrid } from '@astrojs/starlight/components';
 import InfoCard from '../../components/InfoCard.astro';
 import FeatureCard from '../../components/FeatureCard.astro';
 import LatestNews from '../../components/LatestNews.astro';
-
-<LatestNews />
+import componentsImage from '../../assets/home/components.png';
+import briefingsImage from '../../assets/home/briefings.png';
+import softwareImage from '../../assets/home/software.png';
 
 ## Currently building...
 
 <CardGrid>
-	<FeatureCard title="Reusable learning components" href="/open-aviation-components/">
+	<FeatureCard title="Reusable learning components" href="/open-aviation-components/" image={componentsImage} imagePosition="center 40%">
 		Free interactive web components that instructors can utilise, enabling learners to play with new ideas in theory training and at home.
 		**[Licensed to be free forever](/licensing/)**.
 	</FeatureCard>
-	<FeatureCard title="Open briefing training materials" href="/open-aviation-briefings/">
+	<FeatureCard title="Open briefing training materials" href="/open-aviation-briefings/" image={briefingsImage} imagePosition="center top">
 		Starting with Australian RPL briefing presentations that are also **licensed to be free forever**, improvable by you, usable (and adaptable) by anyone.
 		Improvements flow back to the community improving learning for all.
 	</FeatureCard>
-	<FeatureCard title="Open software libraries" href="/open-aviation-software/">
+	<FeatureCard title="Open software libraries" href="/open-aviation-software/" image={softwareImage} imagePosition="center top">
 		Similarly licensed software libraries for building aviation tooling
 		for logbooks or simplifying the administration of competency-based
 		training and assessment. Think of these as **free building blocks** that
@@ -44,6 +38,8 @@ import LatestNews from '../../components/LatestNews.astro';
 		and learning how they can enjoy life-long scenario-based training at home.
 	</FeatureCard>
 </CardGrid>
+
+<LatestNews />
 
 <InfoCard title="Who can benefit from these resources?">
 Everyone from Australian Part 141/142 flight training organisations through to

@@ -96,6 +96,35 @@ This site represents a one-person operation. Use "I" rather than "we" when refer
 
 Do not append Unicode arrows (→, ➜, etc.) to link text. Plain link text is sufficient; the underline already signals the link.
 
+## Images
+
+Use only images this project owns or that are openly licensed for commercial
+use: screenshots of Open Aviation Solutions' own apps, components and
+briefings, or the owner's own photos.
+
+Don't use screenshots of commercial flight simulators. This site belongs to a
+business (the footer carries its trading name and ABN), so it counts as
+commercial use:
+
+- **Microsoft Flight Simulator**: Microsoft's
+  [Game Content Usage Rules](https://www.xbox.com/en-US/developers/rules)
+  allow screenshots only for personal, non-commercial use. They say that using
+  game content to promote "a commercial venture (even just a commercial
+  website)" needs Microsoft's permission, which it has not given anyone. Most
+  aircraft and liveries are also third-party add-ons, which those rules can't
+  license.
+- **X-Plane**: the licence forbids distributing its artwork without Laminar
+  Research's permission, and there is no current official screenshot policy.
+
+A simulator showing incidentally on a screen in the owner's own photo of a
+setup is a different matter from publishing a screenshot of it.
+
+Homepage card images live in `src/assets/home/` and are shown as a band across
+the top of each card (`src/components/FeatureCard.astro`, a 2.9:1 shape that
+fades out towards the bottom). Crop each image so its interesting part sits in
+the upper half, and provide it at least 1200px wide so it stays sharp on
+high-density screens.
+
 ## Commit style
 
 Do not add `Co-Authored-By` trailers. The developer is solely responsible for authorship of all commits, regardless of tooling used.
