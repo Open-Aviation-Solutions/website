@@ -95,9 +95,9 @@ The interactive learning components themselves are not embedded on this site. Th
 `src/content/docs/open-aviation-software/pilot-logbook/quickstart.mdx` and the
 Pilot Logbook app's onboarding flow change together: when one changes, check the
 other. The app links to the page's section anchors (`#create-a-github-account`,
-`#create-your-logbook-repository`, `#connect-the-pilot-logbook-app-to-your-data`,
-`#sign-in-to-the-logbook`, `#change-or-remove-the-logbooks-access`, and those
-under `#troubleshooting`). Don't change them.
+`#create-your-logbook-repository`, `#add-the-pilot-logbook-github-integration`,
+`#sign-in-to-the-logbook`, and those under `#troubleshooting`). Don't change
+them.
 
 Starlight makes a heading's id from its text, so renaming a heading changes its
 anchor. MDX rejects a custom `{#id}` after a heading, and a raw `<h2 id="…">`
