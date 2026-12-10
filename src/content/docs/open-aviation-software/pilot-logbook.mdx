@@ -1,0 +1,60 @@
+---
+title: Pilot Logbook AU
+description: A logbook app for Australian pilots that checks your entries against your licence privileges.
+---
+
+import pilotLogbookDemo from '../../../assets/pilot-logbook-au-summary.webm';
+import pilotLogbookDemoPoster from '../../../assets/pilot-logbook-au-summary-poster.png';
+
+<video
+  src={pilotLogbookDemo}
+  poster={pilotLogbookDemoPoster.src}
+  aria-label="Pilot Logbook AU on a phone: totals for recent, pilot-in-command, night and instrument hours, and the privileges the pilot's licence, checks and recency allow"
+  width={272}
+  autoplay
+  loop
+  muted
+  playsinline
+  controls
+  style="float: right; width: 40%; max-width: 272px; height: auto; margin: 0.5rem 0 1rem 1.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;"
+></video>
+
+**Pilot Logbook AU is a logbook app that answers the questions I find myself asking regularly:**
+
+- how far am I from my current goals (hours)?
+- what does my currency allow me to fly right now?
+- will any of my pilot privileges run out soon?
+
+It's a logbook that records each flight in ICAO's terms and checks your entries against CASA's Part 61 requirements. At a glance you can see your total hours broken down into quick category tiles, as well as which of your privileges are current, which are close to lapsing, and which have already lapsed.
+
+It's built on the Open Aviation Solutions [open-source libraries](/open-aviation-software/), and is the first of the apps I'm building to shape and demonstrate the benefits of developing with them.
+
+## Who it's for
+
+Any pilot flying under CASA's Part 61: recreational, private or commercial. I'm currently after [test users](#test-users-needed)!
+
+## What it does
+
+- **Checks your logbook against the rules.** It works out your recency and currency from your entries, based on the licences, ratings and endorsements you hold, and shows what you're allowed to do now and when each privilege will lapse. Each rule comes from a named CASA regulation.
+- **Keeps you in control of your own data.** Your logbook isn't locked inside a vendor's service. It's stored as plain files in a private repository on your own GitHub account, so you own it.
+- **An automatic audit trail.** Every change you make to your logbook is automatically part of your logbook's history.
+- **Works across your devices.** Use it on Android and iOS, with the same logbook on each.
+- **Finds the flights that matter.** Filter your entries by aircraft, or by aircraft features such as a tailwheel, so you can see exactly what you've flown and when.
+
+## Why it exists
+
+I built Pilot Logbook AU for two reasons. The first was as a way to test an idea about using domain-driven [open-source aviation libraries](/open-aviation-software/) with a real application. Libraries like these are only as good as what gets built with them. A pilot's logbook touches all of them: aircraft, pilots, flights, through a combination of ICAO and CASA requirements.
+
+The second was a personal itch. As a pilot, I wanted to be able to **find out quickly when any of the recency requirements behind my own privileges were about to run out**, without paging back through a logbook and working out by hand what approaches I'd done in the past 90 days. Existing logbooks were good at recording flights, but not at answering that question. I had a spreadsheet working for me answering those questions, but it wasn't something I could easily improve and update.
+
+So I built the app I needed, and used it to shape the libraries. The libraries supply the aircraft, the logbook entries and CASA's rules, and the app gives them a screen that tells me what I need to know before I walk out to the aircraft.
+
+## Test users needed!
+
+Pilot Logbook AU is currently free for a limited number of beta testers, on both Google Play and the Apple App Store. If you're a pilot in Australia and able to help test it and report issues, [send me your email](https://docs.google.com/forms/d/e/1FAIpQLScOErsx7wVHCdXi0mrj8omjkbjGFmLDn_0dvHwUoKZW4pSDag/viewform) and I'll get in touch with instructions. The form is a Google Form, so Google's [privacy policy](https://policies.google.com/privacy) applies to it; see also this site's [privacy page](/privacy/). Once I'm happy with the feedback from beta testers, I'll publish it on both stores for a small fee.
+
+## What it isn't
+
+
+
+Like the libraries beneath it, Pilot Logbook AU follows ICAO's and CASA's terms and cites the source of each rule, but it isn't the regulations. It doesn't change **your own responsibility for what you log and what you fly**.
