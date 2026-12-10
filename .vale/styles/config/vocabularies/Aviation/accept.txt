@@ -66,3 +66,5 @@ Slidev
 (?i)starlight
 
 # Site-specific terms
+autoplay
+playsinline

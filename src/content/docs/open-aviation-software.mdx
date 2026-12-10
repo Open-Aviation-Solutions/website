@@ -3,8 +3,8 @@ title: Open Aviation Software
 description: Free, open-source software libraries that model aircraft, pilots and flights against ICAO standards and national regulation — the shared foundation for logbooks, currency trackers and other aviation-related apps.
 ---
 
-import { Image } from 'astro:assets';
-import pilotLogbookScreenshot from '../../assets/pilot-logbook-au.png';
+import pilotLogbookDemo from '../../assets/pilot-logbook-au-summary.webm';
+import pilotLogbookDemoPoster from '../../assets/pilot-logbook-au-summary-poster.png';
 
 Digital logbooks, training-and-currency trackers, flight-planning tools — almost every aviation-related application needs the same underlying plumbing. At their core, they all interact with the basic data of the aviation domain such as aircraft, flights, and pilots. Today each app reinvents that core from scratch, sometimes getting regulatory detail subtly wrong in the process.
 
@@ -12,13 +12,17 @@ I'm working on a foundation of **open-source libraries for aviation software**: 
 
 ## Proving them with real applications
 
-<Image
-  src={pilotLogbookScreenshot}
-  alt="Pilot Logbook AU on a phone: totals for recent, pilot-in-command, night and instrument hours, and the privileges the pilot's licence, checks and recency allow — current by day under the VFR, 25 days left at night under the VFR, and not current under the IFR"
+<video
+  src={pilotLogbookDemo}
+  poster={pilotLogbookDemoPoster.src}
+  aria-label="Pilot Logbook AU on a phone: totals for recent, pilot-in-command, night and instrument hours, and the privileges the pilot's licence, checks and recency allow"
   width={272}
-  densities={[1, 2]}
+  autoplay
+  loop
+  muted
+  playsinline
   style="float: right; width: 40%; max-width: 272px; height: auto; margin: 0.5rem 0 1rem 1.5rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;"
-/>
+></video>
 
 Libraries like these are only as good as the applications they make possible, so I'm building a couple of apps on top of them — each useful in its own right, and each a demonstration of what the libraries can do.
 
