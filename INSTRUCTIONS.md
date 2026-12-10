@@ -90,6 +90,20 @@ The sidebar is defined manually in `astro.config.mjs` — adding a new page requ
 
 The interactive learning components themselves are not embedded on this site. The website shows screenshots that link out to the [components docs site](https://open-aviation-solutions.github.io/open-aviation-components/), which carries both the non-technical guidance and the technical embedding reference for each component. This keeps the website free of the `@open-aviation-solutions/components` and `three` dependencies and avoids two sources of truth per component.
 
+### Pages the apps link to
+
+`src/content/docs/open-aviation-software/pilot-logbook/quickstart.mdx` and the
+Pilot Logbook app's onboarding flow change together: when one changes, check the
+other. The app links to the page's section anchors (`#create-a-github-account`,
+`#create-your-logbook-repository`, `#connect-the-pilot-logbook-app-to-your-data`,
+`#sign-in-to-the-logbook`, `#change-or-remove-the-logbooks-access`, and those
+under `#troubleshooting`). Don't change them.
+
+Starlight makes a heading's id from its text, so renaming a heading changes its
+anchor. MDX rejects a custom `{#id}` after a heading, and a raw `<h2 id="…">`
+gets no anchor link or "On this page" entry, so the heading text is the only way
+to set the id.
+
 ## Voice and transparency
 
 This site represents a one-person operation. Use "I" rather than "we" when referring to the company or its work — transparency about the solo nature of the project is core to the ethos. "We" is fine when referring to the broader community of pilots or learners (e.g. "we all want safer skies").

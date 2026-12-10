@@ -76,7 +76,13 @@ export default defineConfig({
 						// Group labels can't be links in Starlight, so the first item
 						// links to the section's own overview page.
 						{ label: 'Overview', slug: 'open-aviation-software' },
-						{ label: 'Pilot Logbook AU', slug: 'open-aviation-software/pilot-logbook' },
+						{
+							label: 'Pilot Logbook AU',
+							items: [
+								{ label: 'Overview', slug: 'open-aviation-software/pilot-logbook' },
+								{ label: 'Quickstart', slug: 'open-aviation-software/pilot-logbook/quickstart' },
+							],
+						},
 					],
 				},
 				{ label: 'VR Simulator Setups', slug: 'vr-simulator-setups' },

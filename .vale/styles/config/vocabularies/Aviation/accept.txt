@@ -68,3 +68,4 @@ Slidev
 # Site-specific terms
 autoplay
 playsinline
+onboarding
