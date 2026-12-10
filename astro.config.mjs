@@ -69,7 +69,16 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Open Aviation Components', slug: 'open-aviation-components' },
 				{ label: 'Open Aviation Briefings', slug: 'open-aviation-briefings' },
-				{ label: 'Open Aviation Software', slug: 'open-aviation-software' },
+				{
+					label: 'Open Aviation Software',
+					collapsed: true,
+					items: [
+						// Group labels can't be links in Starlight, so the first item
+						// links to the section's own overview page.
+						{ label: 'Overview', slug: 'open-aviation-software' },
+						{ label: 'Pilot Logbook AU', slug: 'open-aviation-software/pilot-logbook' },
+					],
+				},
 				{ label: 'VR Simulator Setups', slug: 'vr-simulator-setups' },
 				{
 					label: 'News',
