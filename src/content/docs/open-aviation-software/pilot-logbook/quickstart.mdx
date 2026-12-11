@@ -1,0 +1,154 @@
+---
+title: Set up Pilot Logbook AU
+description: Create a free GitHub account and a private repository for your logbook, connect Pilot Logbook AU to it, then sign in.
+---
+
+import { Aside, LinkButton, Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../../components/Screenshot.astro';
+import repository from '../../../../assets/pilot-logbook/quickstart/repository.png';
+import code from '../../../../assets/pilot-logbook/quickstart/code.png';
+import pilot from '../../../../assets/pilot-logbook/quickstart/pilot.png';
+import summary from '../../../../assets/pilot-logbook/quickstart/summary.png';
+
+{/*
+  This page and the logbook app's onboarding flow change together, and the
+  app links to this page's section anchors. Renaming a heading changes its
+  anchor: see "Pages the apps link to" in INSTRUCTIONS.md before editing one.
+
+  The logbook's screenshots come from its demo, over made-up data: in
+  pilot-logbook, `make demo SCENE=signup` writes them to web/demo-output/
+  as signup-<step>.png, copied here to src/assets/pilot-logbook/quickstart/.
+  No screenshots of GitHub's pages: name GitHub's buttons in bold and link
+  to GitHub's docs instead.
+
+  The GitHub App is called "the Pilot Logbook GitHub integration" in prose,
+  to keep it apart from the Pilot Logbook AU app on the pilot's device; GitHub
+  itself lists it as "Open Aviation Pilot Logbook".
+*/}
+
+**Your logbook should be yours to own.** Pilot Logbook AU accesses your logbook repository on GitHub only while you allow it to do so. Pilot Logbook AU reads and updates your logbook data for you. You can take that access away at any time, and your records stay where they are, possibly to use with a different app in the future.
+
+What you'll do, in about 10 minutes:
+
+1. [Create a GitHub account](#create-a-github-account), if you don't have one.
+2. [Create your logbook repository](#create-your-logbook-repository).
+3. [Add the Pilot Logbook GitHub integration](#add-the-pilot-logbook-github-integration).
+4. [Sign in to the logbook](#sign-in-to-the-logbook).
+
+## Create a GitHub account
+
+GitHub is a website that stores files for people and keeps a history of every change. Your logbook will be kept there, in your own GitHub account. An account is free.
+
+<Aside type="tip">
+Already have a GitHub account? Skip to [Create your logbook repository](#create-your-logbook-repository).
+</Aside>
+
+<LinkButton href="https://github.com/signup">Sign up for GitHub</LinkButton>
+
+The simplest way is to continue with your existing Google or Apple account. You can also choose a username and password instead. Either way, the free plan is all you need. GitHub's own guide, [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github), goes through the details.
+
+## Create your logbook repository
+
+A **repository** is GitHub's name for a folder of files together with their history. Yours will hold your logbook and nothing else. The link below starts it from a template I keep, so GitHub fills in its name and makes it private.
+
+<Aside type="caution" title="Keep it private">
+Keep the repository **private**, so that only you, and apps you allow, can see it. It will hold your personal records: your name, your licences and flights, and the date your medical certificate is due for renewal. (It doesn't hold the medical certificate itself.) If the repository were public, anyone on the internet could read them.
+</Aside>
+
+<Steps>
+
+1. While signed in to GitHub, open the new repository page.
+
+   <LinkButton href="https://github.com/new?template_owner=Open-Aviation-Solutions&template_name=pilot-logbook-data-template&owner=@me&name=pilot-logbook-data&visibility=private&description=My%20pilot%20logbook%2C%20kept%20by%20the%20pilot%20logbook%20page.">Create your logbook repository</LinkButton>
+
+2. Check that **Owner** shows your GitHub username.
+
+3. Check that the **Repository name** is `pilot-logbook-data`.
+
+4. Check that **Private** is chosen under **Choose visibility**.
+
+5. Leave every other field, such as **Choose hash algorithm**, as it is.
+
+6. Select **Create repository**.
+
+</Steps>
+
+## Add the Pilot Logbook GitHub integration
+
+The Pilot Logbook AU app on your phone or device is separate from your logbook data, which stays in your repository. To reach your data, it needs **the Pilot Logbook GitHub integration**, which GitHub lists as the app **Open Aviation Pilot Logbook**. A GitHub App is a way for a service to work with your GitHub account, with only the access you give it. **Installing** it doesn't put anything on your phone or device: it gives the Pilot Logbook AU app permission to access your logbook data in the one repository you choose, and nothing else of yours.
+
+<Steps>
+
+1. Open the install page for the Pilot Logbook GitHub integration.
+
+   <LinkButton href="https://github.com/apps/open-aviation-pilot-logbook/installations/new">Install the Pilot Logbook GitHub integration</LinkButton>
+
+2. If GitHub asks where to install it, choose your own account.
+
+3. Choose **Only select repositories**, then pick `pilot-logbook-data`. Don't pick any other repository, and don't choose **All repositories**.
+
+4. GitHub will let you know what permissions the app will be given so that you can read through them before you agree. It should be "Read access to Metadata", and "Read and write access to code" only.
+
+5. Select **Install**.
+
+</Steps>
+
+If you'd like to know more about GitHub Apps in general before installing, GitHub's guide to [installing a GitHub App from a third party](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) explains them.
+
+## Sign in to the logbook
+
+You're now ready to use the Pilot Logbook AU app on your device! The last bit that remains is signing in with the Pilot Logbook AU app on your specific device (your phone or tablet/iPad). You do it once on each phone or device you use the logbook on.
+
+<Steps>
+
+1. Open Pilot Logbook AU.
+
+   <Screenshot src={repository} alt="The logbook's first run: Step 1 of 2, Connect your logbook's repository, with a link to this quickstart and the Sign in with GitHub button." />
+
+2. Select **Sign in with GitHub**. The logbook shows a short code.
+
+   <Screenshot src={code} alt="The logbook showing a code to enter on GitHub, with Copy the code and open GitHub, and Cancel." />
+
+3. Select **Copy the code and open GitHub**, paste the code into GitHub's page, then approve the sign-in.
+
+4. Back in the logbook, answer **Whose logbook is this?** with your full name and date of birth, then select **Save**.
+
+   <Screenshot src={pilot} alt="Step 2 of 2, Whose logbook is this?, with the full name and date of birth filled in, and Save." />
+
+5. The logbook shows your Summary. You're ready to log flights.
+
+   <Screenshot src={summary} alt="The logbook's Summary for a newly set-up logbook." />
+
+</Steps>
+
+## Troubleshooting
+
+### The logbook can't find my repository
+
+If the logbook says **the Pilot Logbook GitHub integration isn't installed on your logbook's repository yet**, the integration can't open your logbook repository. If you haven't installed it, follow [Add the Pilot Logbook GitHub integration](#add-the-pilot-logbook-github-integration).
+
+If you have, the integration can open only the repositories you picked when you installed it, and a repository you create later isn't added for you. On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Add `pilot-logbook-data` under **Repository access**, select **Save**, then select **Sign in with GitHub** in the logbook again.
+
+### The code expired before I entered it
+
+If the logbook says **the code ran out before it was entered on GitHub**, the code's time ran out. Each code lasts 15 minutes. Select **Sign in with GitHub** again for a new code, and enter it on GitHub straight away.
+
+### The logbook says my repository is empty
+
+If the logbook says **the repository has no commit**, your repository was probably created by hand rather than from the link in [Create your logbook repository](#create-your-logbook-repository), so it has no files at all. The logbook needs the first file the template gives it.
+
+The simplest fix is to delete the empty repository and create it again from the link. On the repository's page on GitHub, select **Settings**, then at the bottom of the page **Delete this repository**. Then create it again, and add the new repository to the Pilot Logbook GitHub integration as described in [The logbook can't find my repository](#the-logbook-cant-find-my-repository).
+
+### I have more than one GitHub account or repository
+
+The logbook opens exactly one repository. If the Pilot Logbook GitHub integration can reach more than one, the logbook names each of them and doesn't choose. This can happen if you picked several repositories when installing, or installed the integration on more than one account, such as an organisation you belong to.
+
+On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Under **Repository access**, leave only `pilot-logbook-data` selected and select **Save**. If the integration is installed on another account too, remove it there, or ask that account's owner to. Then select **Sign in with GitHub** in the logbook again.
+
+### I chose All repositories by mistake
+
+On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Under **Repository access**, choose **Only select repositories**, pick `pilot-logbook-data`, and select **Save**. Then select **Sign in with GitHub** in the logbook again.
+
+---
+
+GitHub is a trademark of GitHub, Inc. Pilot Logbook AU isn't made or endorsed by GitHub.
