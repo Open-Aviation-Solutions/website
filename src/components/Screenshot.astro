@@ -1,0 +1,28 @@
+---
+// A portrait phone screenshot of one of the apps, shown at about a phone's
+// width with the same border as the apps' demo videos. Astro resizes and
+// optimises the image, with a 2x version for high-density screens.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	src: ImageMetadata;
+	alt: string;
+	width?: number;
+}
+
+const { src, alt, width = 280 } = Astro.props;
+---
+
+<Image src={src} alt={alt} width={width} densities={[1, 2]} class="screenshot" style={`max-width: ${width}px`} />
+
+<style>
+	:global(img.screenshot) {
+		display: block;
+		width: 100%;
+		height: auto;
+		margin-block: 1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+	}
+</style>
