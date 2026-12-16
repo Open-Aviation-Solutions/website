@@ -57,7 +57,9 @@ There is no analytics, advertising or crash reporting in the app. The Cloudflare
 
 - **Sign out** in the app at any time.
 - **Delete a pasted token** on GitHub, if you pasted one instead of signing in, so that it no longer works anywhere.
-- **Revoke the integration** on GitHub, if you signed in with GitHub: select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab, and remove **Open Aviation Pilot Logbook** there. The app can then no longer reach your repository.
+- **Revoke the integration** on GitHub, if you signed in with GitHub. Select your profile picture, then **Settings**, then **Applications** (under **Integrations**). It takes two steps, because GitHub keeps the integration's access to your repository apart from your sign-in:
+  - On the **Installed GitHub Apps** tab, next to **Open Aviation Pilot Logbook**, select **Configure**, then **Uninstall**. The integration can then no longer reach your repository.
+  - On the **Authorized GitHub Apps** tab, next to **Open Aviation Pilot Logbook**, select **Revoke**. That withdraws your sign-in, so the tokens on your device no longer work.
 - **Your logbook stays yours.** It remains in your repository whatever you do with the app, and you can keep it, move it or delete it on GitHub.
 
 ## Contact
