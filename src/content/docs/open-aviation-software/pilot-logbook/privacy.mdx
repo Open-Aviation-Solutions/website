@@ -1,0 +1,65 @@
+---
+title: Pilot Logbook AU privacy
+description: What the Pilot Logbook AU app for Android and iOS stores, what it sends and to whom, and the choices you have.
+---
+
+{/*
+  This page's URL is entered in the Google Play Console and linked from the
+  app, so it must not change: don't move or rename this file. It is left out
+  of the sidebar on purpose, and is linked from the Pilot Logbook overview
+  and the site's privacy page.
+*/}
+
+*Last updated: December 2026*
+
+This policy is about the Pilot Logbook AU app for Android and iOS. This website has [its own privacy policy](/privacy/).
+
+**In short:** your logbook is kept in your own private GitHub repository and on your device. The app sends your data only to GitHub. I hold no copy of your logbook, I run no server for the app, and the app has no analytics, advertising or crash reporting.
+
+## Where your logbook is kept
+
+Your logbook lives in your own GitHub repository, `pilot-logbook-data`, which you create from a template and keep private, as the [quickstart](/open-aviation-software/pilot-logbook/quickstart/) shows. It holds your flights and the details about you that the logbook records, such as your name, date of birth, and the licences and ratings you hold.
+
+I hold no copy of your logbook, and I run no server for the app.
+
+## What the app stores on your device
+
+- **A copy of your logbook.** The app keeps a local clone of your logbook repository, so that it can show your logbook and record changes to it.
+- **Its settings.** These include the sign-in's access and refresh tokens, or a token you pasted instead of signing in.
+- **GitHub's cookies.** GitHub sets cookies on the app's requests when you sign in, and the app keeps them and sends them back to GitHub, as a browser would.
+
+None of these is sent anywhere except to GitHub.
+
+## What it sends, and to whom
+
+The app talks directly to GitHub (`github.com` and `api.github.com`), with no proxy or server of mine in between. It sends:
+
+- **To sign you in:** you sign in with GitHub's device flow, through the Open Aviation Pilot Logbook GitHub App. You choose which repositories the integration may open; the quickstart asks you to pick only `pilot-logbook-data`. The access and refresh tokens are kept on your device and sent only to GitHub.
+- **If you paste a token instead:** a GitHub token you paste is kept the same way and sent only to GitHub.
+- **Your logbook:** the app reads your logbook from your repository, and writes your changes back to it.
+
+### Reporting a problem
+
+The app's **Report a problem** link opens a form on GitHub in your own browser, to report a problem or suggest a change in the app's public issues repository. The link fills in the app's version and your device's operating system and its version, and nothing from your logbook. Nothing is sent until you submit the form yourself, and what you submit is public on GitHub. Don't include personal details or your logbook's contents.
+
+## Third parties
+
+None of your data reaches me, so I share it with nobody. These are the parties involved in using the app:
+
+- **GitHub** holds your logbook's contents, its repository and the integration's authorisation, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Google and Apple.** Installing the app from Google Play or the Apple App Store, including their testing tracks, involves Google or Apple, who keep records of installs and of testers' accounts. That is under [Google's privacy policy](https://policies.google.com/privacy) and [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+
+I keep no record of who installs the app, beyond the list of beta testers.
+
+There is no analytics, advertising or crash reporting in the app. The Cloudflare Web Analytics this website uses doesn't apply to the app.
+
+## Your choices
+
+- **Sign out** in the app at any time.
+- **Delete a pasted token** on GitHub, if you pasted one instead of signing in, so that it no longer works anywhere.
+- **Revoke the integration** on GitHub, if you signed in with GitHub: select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab, and remove **Open Aviation Pilot Logbook** there. The app can then no longer reach your repository.
+- **Your logbook stays yours.** It remains in your repository whatever you do with the app, and you can keep it, move it or delete it on GitHub.
+
+## Contact
+
+If you have a question about privacy in the app, [contact me](/contact/).
