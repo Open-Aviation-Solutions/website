@@ -69,3 +69,5 @@ Slidev
 autoplay
 playsinline
 onboarding
+Keystore
+iCloud
