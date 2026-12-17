@@ -25,14 +25,14 @@ I hold no copy of your logbook, and I run no server for the app.
 ## What the app stores on your device
 
 - **A copy of your logbook.** The app keeps a local clone of your logbook repository, so that it can show your logbook and record changes to it.
-- **Its settings.** These include the sign-in's access and refresh tokens, or a token you pasted instead of signing in.
+- **Its settings.** These include the sign-in's access and refresh tokens, or a token you pasted instead of signing in. The tokens are kept in the Android Keystore or the iOS Keychain, and are left out of the phone's backups and device-to-device transfers.
 - **GitHub's cookies.** GitHub sets cookies on the app's requests when you sign in, and the app keeps them and sends them back to GitHub, as a browser would.
 
 None of these is sent anywhere except to GitHub.
 
 ## What it sends, and to whom
 
-The app talks directly to GitHub (`github.com` and `api.github.com`), with no proxy or server of mine in between. It sends:
+The app talks directly to GitHub (`github.com` and `api.github.com`), with no proxy or server of mine in between. Its screens, code and fonts are bundled with the app, so it loads nothing from third parties. It sends:
 
 - **To sign you in:** you sign in with GitHub's device flow, through the Open Aviation Pilot Logbook GitHub App. You choose which repositories the integration may open; the quickstart asks you to pick only `pilot-logbook-data`. The access and refresh tokens are kept on your device and sent only to GitHub.
 - **If you paste a token instead:** a GitHub token you paste is kept the same way and sent only to GitHub.
