@@ -70,3 +70,4 @@ autoplay
 playsinline
 onboarding
 Keystore
+iCloud
