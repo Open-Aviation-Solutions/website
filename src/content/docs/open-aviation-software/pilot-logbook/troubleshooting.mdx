@@ -1,0 +1,48 @@
+---
+title: Troubleshooting Pilot Logbook AU
+description: What to do when Pilot Logbook AU can't find your GitHub repository, a code expires, or the repository isn't what the logbook expects.
+---
+
+{/*
+  This page quotes the logbook app's messages in bold: check it when they
+  change. See "Pages the apps link to" in INSTRUCTIONS.md before renaming a
+  heading.
+*/}
+
+These are the problems you might meet while connecting your logbook to GitHub, as [Syncing your logbook](/open-aviation-software/pilot-logbook/syncing/) describes, or signing in to it on another device.
+
+## The logbook can't find my repository
+
+If the logbook says **the Pilot Logbook GitHub integration isn't installed on your logbook's repository yet**, the integration can't open your logbook repository. If you haven't installed it, follow [Add the Pilot Logbook GitHub integration](/open-aviation-software/pilot-logbook/syncing/#add-the-pilot-logbook-github-integration).
+
+If you have, the integration can open only the repositories you picked when you installed it, and a repository you create later isn't added for you. On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Add `pilot-logbook-data` under **Repository access**, select **Save**, then try again in the logbook: **Connect GitHub**, or **I already have a logbook on GitHub**.
+
+## The code expired before I entered it
+
+If the logbook says **the code ran out before it was entered on GitHub**, the code's time ran out. Each code lasts 15 minutes. Try again for a new code, and enter it on GitHub straight away.
+
+## The logbook says my repository already has something in it
+
+If **Connect GitHub** says that your repository **already has something in it, and nothing was changed**, the repository isn't empty. The logbook sends your logbook only to an empty repository, and leaves the one it found as it was.
+
+**If the repository already holds your logbook, don't delete it.** It holds your records. If you set up the logbook on GitHub before, your `pilot-logbook-data` repository is probably that logbook. To use it on this device, sign in to it as [Sign in to the logbook](/open-aviation-software/pilot-logbook/syncing/#sign-in-to-the-logbook) describes, with **I already have a logbook on GitHub** on a fresh install of the app.
+
+If the repository has nothing of yours in it, such as one created with a README or from a template, create another as [Create your logbook repository](/open-aviation-software/pilot-logbook/syncing/#create-your-logbook-repository) describes, with a different name, or delete that one first: on its page on GitHub, select **Settings**, then at the bottom of the page **Delete this repository**. Then install the integration on the new repository in place of the old one, as described in [The logbook can't find my repository](#the-logbook-cant-find-my-repository), and select **Connect GitHub** again.
+
+## The logbook says my repository is empty
+
+If **I already have a logbook on GitHub** says that **the repository has no commit**, your repository is empty, and holds no logbook yet. To put one there, start your logbook on your device as [Start your logbook](/open-aviation-software/pilot-logbook/quickstart/#start-your-logbook) describes, then [connect GitHub in the app](/open-aviation-software/pilot-logbook/syncing/#connect-github-in-the-app). The logbook sends it to the empty repository.
+
+## I have more than one GitHub account or repository
+
+The logbook opens exactly one repository. If the Pilot Logbook GitHub integration can reach more than one, the logbook names each of them and doesn't choose. This can happen if you picked several repositories when installing, or installed the integration on more than one account, such as an organisation you belong to.
+
+On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Under **Repository access**, leave only `pilot-logbook-data` selected and select **Save**. If the integration is installed on another account too, remove it there, or ask that account's owner to. Then try again in the logbook.
+
+## I chose All repositories by mistake
+
+On GitHub, select your profile picture, then **Settings**, then **Applications** (under **Integrations**) and the **Installed GitHub Apps** tab. Next to **Open Aviation Pilot Logbook**, select **Configure**. Under **Repository access**, choose **Only select repositories**, pick `pilot-logbook-data`, and select **Save**. Then try again in the logbook.
+
+---
+
+GitHub is a trademark of GitHub, Inc. Pilot Logbook AU isn't made or endorsed by GitHub.

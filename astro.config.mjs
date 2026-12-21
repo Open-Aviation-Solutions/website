@@ -81,6 +81,8 @@ export default defineConfig({
 							items: [
 								{ label: 'Overview', slug: 'open-aviation-software/pilot-logbook' },
 								{ label: 'Quickstart', slug: 'open-aviation-software/pilot-logbook/quickstart' },
+								{ label: 'Syncing your logbook', slug: 'open-aviation-software/pilot-logbook/syncing' },
+								{ label: 'Troubleshooting', slug: 'open-aviation-software/pilot-logbook/troubleshooting' },
 							],
 						},
 					],

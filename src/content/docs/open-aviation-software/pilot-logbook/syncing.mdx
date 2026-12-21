@@ -1,0 +1,149 @@
+---
+title: Syncing your logbook
+description: Connect Pilot Logbook AU to a private repository on your own GitHub account, to keep a copy off your phone and use your logbook on more than one device.
+---
+
+import { Aside, LinkButton, Steps } from '@astrojs/starlight/components';
+import Screenshot from '../../../../components/Screenshot.astro';
+import accountBefore from '../../../../assets/pilot-logbook/quickstart/account-before.png';
+import accountCode from '../../../../assets/pilot-logbook/quickstart/account-code.png';
+import accountAfter from '../../../../assets/pilot-logbook/quickstart/account-after.png';
+
+{/*
+  This page and the logbook app's onboarding flow change together. The app
+  links to the quickstart, which points to this page's
+  #add-the-pilot-logbook-github-integration: see "Pages the apps link to" in
+  INSTRUCTIONS.md before renaming a heading.
+
+  The logbook's screenshots come from pilot-logbook's demo, over made-up
+  data, at a phone's width (`make demo`, which writes them to
+  web/demo-output/), copied to src/assets/pilot-logbook/quickstart/.
+  No screenshots of GitHub's pages: name GitHub's buttons in bold and link
+  to GitHub's docs instead.
+
+  The GitHub App is called "the Pilot Logbook GitHub integration" in prose,
+  to keep it apart from the Pilot Logbook AU app on the pilot's device; GitHub
+  itself lists it as "Open Aviation Pilot Logbook".
+*/}
+
+You don't need GitHub to use Pilot Logbook AU. Connecting it is worth doing if you'd like:
+
+- **a copy off your phone**, in your own GitHub account, that doesn't depend on your phone's backup;
+- **the history** of every change to your logbook, which you can see on GitHub;
+- **to use your logbook on another device**, such as a tablet, or both an Android phone and an iPhone.
+
+GitHub is a website that stores files for people and keeps a history of every change. The Pilot Logbook AU app reaches your logbook there only through the access you give it, and you can take that access away at any time. Your records stay where they are, possibly to use with a different app in the future.
+
+It takes about 10 minutes:
+
+1. [Create a GitHub account](#create-a-github-account), if you don't have one.
+2. [Create your logbook repository](#create-your-logbook-repository), an empty one.
+3. [Add the Pilot Logbook GitHub integration](#add-the-pilot-logbook-github-integration).
+4. [Connect GitHub in the app](#connect-github-in-the-app).
+
+## Create a GitHub account
+
+An account is free.
+
+<Aside type="tip">
+Already have a GitHub account? Skip to [Create your logbook repository](#create-your-logbook-repository).
+</Aside>
+
+<LinkButton href="https://github.com/signup">Sign up for GitHub</LinkButton>
+
+The simplest way is to continue with your existing Google or Apple account. You can also choose a username and password instead. Either way, the free plan is all you need. GitHub's own guide, [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github), goes through the details.
+
+## Create your logbook repository
+
+A **repository** is GitHub's name for a folder of files together with their history. Yours will hold your logbook and nothing else. It must be **empty** when you connect it: the app sends your logbook to it, and refuses a repository that already has something in it, even a README.
+
+<Aside type="caution" title="Keep it private">
+Keep the repository **private**, so that only you, and apps you allow, can see it. It will hold your personal records: your name, your licences and flights, and the date your medical certificate is due for renewal. (It doesn't hold the medical certificate itself.) If the repository were public, anyone on the internet could read them.
+</Aside>
+
+<Steps>
+
+1. While signed in to GitHub, open the new repository page. The link fills in the repository's name and makes it private.
+
+   <LinkButton href="https://github.com/new?owner=@me&name=pilot-logbook-data&visibility=private&description=My%20pilot%20logbook%2C%20kept%20by%20Pilot%20Logbook%20AU.">Create your logbook repository</LinkButton>
+
+2. Check that **Owner** shows your GitHub username.
+
+3. Check that the **Repository name** is `pilot-logbook-data`.
+
+4. Check that **Private** is chosen under **Choose visibility**.
+
+5. Don't add a README, a `.gitignore` file or a licence, and don't start from a template. The repository must be created empty. Leave **Choose hash algorithm** as it is (SHA-1): the logbook can't use a SHA-256 repository.
+
+6. Select **Create repository**.
+
+</Steps>
+
+## Add the Pilot Logbook GitHub integration
+
+The Pilot Logbook AU app on your phone or device is separate from your logbook repository. To reach it, it needs **the Pilot Logbook GitHub integration**, which GitHub lists as the app **Open Aviation Pilot Logbook**. A GitHub App is a way for a service to work with your GitHub account, with only the access you give it. **Installing** it doesn't put anything on your phone or device: it gives the Pilot Logbook AU app permission to access your logbook data in the one repository you choose, and nothing else of yours.
+
+<Steps>
+
+1. Open the install page for the Pilot Logbook GitHub integration.
+
+   <LinkButton href="https://github.com/apps/open-aviation-pilot-logbook/installations/new">Install the Pilot Logbook GitHub integration</LinkButton>
+
+2. If GitHub asks where to install it, choose your own account.
+
+3. Choose **Only select repositories**, then pick `pilot-logbook-data`. Don't pick any other repository, and don't choose **All repositories**.
+
+4. GitHub will let you know what permissions the app will be given so that you can read through them before you agree. It should be "Read access to Metadata", and "Read and write access to code" only.
+
+5. Select **Install**.
+
+</Steps>
+
+If you'd like to know more about GitHub Apps in general before installing, GitHub's guide to [installing a GitHub App from a third party](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party) explains them.
+
+## Connect GitHub in the app
+
+Back in Pilot Logbook AU, on the device where your logbook is:
+
+<Steps>
+
+1. Open **Profile**, and scroll down to **Account**. It says that your logbook is kept on this device, and what you need to connect GitHub.
+
+   <Screenshot src={accountBefore} alt="Profile's Account: Your logbook is kept on this device, what connecting GitHub is for and needs, How to set up GitHub for your logbook, and Connect GitHub." />
+
+2. Select **Connect GitHub**. The logbook shows a short code.
+
+   <Screenshot src={accountCode} alt="Account showing a code to enter on GitHub, with Copy the code and open GitHub, Cancel, and Waiting for you to enter the code on GitHub." />
+
+3. Select **Copy the code and open GitHub**, paste the code into GitHub's page, then approve the sign-in.
+
+4. Back in the logbook, wait while it sends your logbook to your repository. Account says how far it has come. Once it says **Connected**, your logbook is kept on GitHub too.
+
+   <Screenshot src={accountAfter} alt="Account once connected: Signed in with GitHub as jcitizen, and Sign out, with Data repository and Refresh the logbook under it." />
+
+</Steps>
+
+From then on, the logbook sends each change to GitHub as you make it. Changes you make while offline are kept on your device and sent once you're back online. The crossed-out cloud on the Summary is gone.
+
+If connecting is cut off, or GitHub can't be reached, your logbook stays on your device as it was, and you can select **Connect GitHub** again. If it was stopped after your logbook was sent, Account offers **Finish connecting** instead: select it to finish.
+
+## Sign in to the logbook
+
+To use a logbook that's already on GitHub on another phone or device, sign in to it there. You do it once on each device.
+
+<Steps>
+
+1. Open Pilot Logbook AU on the other device. Under **Whose logbook is this?**, select **I already have a logbook on GitHub**, in place of filling in the form.
+
+2. The logbook shows a short code. Select **Copy the code and open GitHub**, paste the code into GitHub's page, then approve the sign-in.
+
+3. The logbook fetches your logbook from your repository, and shows your Summary.
+
+</Steps>
+
+
+If something goes wrong while connecting or signing in, see [Troubleshooting](/open-aviation-software/pilot-logbook/troubleshooting/).
+
+---
+
+GitHub is a trademark of GitHub, Inc. Pilot Logbook AU isn't made or endorsed by GitHub.
