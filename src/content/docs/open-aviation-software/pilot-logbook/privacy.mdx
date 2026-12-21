@@ -21,7 +21,7 @@ This policy is about the Pilot Logbook AU app for Android and iOS. This website 
 Your logbook holds your flights and the details about you that the logbook records, such as your name, date of birth, and the licences and ratings you hold.
 
 - **On your device.** A logbook you start in the app is kept on your device, and nowhere else but your phone's own backup, if it's turned on (see [Your phone's backup](#your-phones-backup)).
-- **In your GitHub repository, if you connect it.** Connecting GitHub is optional. If you connect it, the logbook is kept in your own GitHub repository too, `pilot-logbook-data`, which you create and keep private, as the [quickstart](/open-aviation-software/pilot-logbook/quickstart/#back-up-your-logbook-to-github) shows.
+- **In your GitHub repository, if you connect it.** Connecting GitHub is optional. If you connect it, the logbook is kept in your own GitHub repository too, `pilot-logbook-data`, which you create and keep private, as [Syncing your logbook](/open-aviation-software/pilot-logbook/syncing/) shows.
 
 I hold no copy of your logbook, and I run no server for the app.
 
@@ -41,7 +41,7 @@ Its screens, code and fonts are bundled with the app, so it loads nothing from t
 
 **If you connect GitHub, or sign in to a logbook already there,** the app talks directly to GitHub (`github.com` and `api.github.com`), with no proxy or server of mine in between. It sends:
 
-- **To sign you in:** you sign in with GitHub's device flow, through the Open Aviation Pilot Logbook GitHub App. You choose which repositories the integration may open; the quickstart asks you to pick only `pilot-logbook-data`. The access and refresh tokens are kept on your device and sent only to GitHub.
+- **To sign you in:** you sign in with GitHub's device flow, through the Open Aviation Pilot Logbook GitHub App. You choose which repositories the integration may open; [Syncing your logbook](/open-aviation-software/pilot-logbook/syncing/#add-the-pilot-logbook-github-integration) asks you to pick only `pilot-logbook-data`. The access and refresh tokens are kept on your device and sent only to GitHub.
 - **Your logbook:** when you connect GitHub, the app sends your whole logbook, with its history, to your repository. From then on, it reads your logbook from your repository, and writes your changes back to it.
 
 ### Reporting a problem

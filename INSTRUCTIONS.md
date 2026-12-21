@@ -92,12 +92,20 @@ The interactive learning components themselves are not embedded on this site. Th
 
 ### Pages the apps link to
 
-`src/content/docs/open-aviation-software/pilot-logbook/quickstart.mdx` and the
-Pilot Logbook app's onboarding flow change together: when one changes, check the
-other. The app links to the page's section anchors (`#create-a-github-account`,
+The Pilot Logbook pages in `src/content/docs/open-aviation-software/pilot-logbook/`
+and the Pilot Logbook app's onboarding flow change together: when one changes,
+check the other. `quickstart.mdx` gets you started, `syncing.mdx` connects
+GitHub, and `troubleshooting.mdx` covers what goes wrong while connecting.
+
+The app links to the quickstart's root and to its
+`#add-the-pilot-logbook-github-integration`. That step is on the syncing page,
+so the quickstart keeps a short section with that heading which points to it:
+don't rename or remove it. Starlight can't redirect an anchor, because the
+part of a URL after `#` never reaches the server. Keep the syncing and
+troubleshooting pages' headings too (`#create-a-github-account`,
 `#create-your-logbook-repository`, `#add-the-pilot-logbook-github-integration`,
-`#sign-in-to-the-logbook`, and those under `#troubleshooting`). Don't change
-them.
+`#connect-github-in-the-app`, `#sign-in-to-the-logbook`, and each problem on the
+troubleshooting page), since the pages link to each other by them.
 
 Starlight makes a heading's id from its text, so renaming a heading changes its
 anchor. MDX rejects a custom `{#id}` after a heading, and a raw `<h2 id="…">`
