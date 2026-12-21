@@ -60,7 +60,7 @@ Pilot Logbook AU is in beta, for a limited number of testers, on Google Play and
 
 </Steps>
 
-Your logbook is kept on your device, and your phone's own backup (Google's or Apple's) includes it. You can add your licences, ratings and medical certificates in **Profile** whenever you're ready.
+Your logbook is kept on your device. Your phone's own backup (Google's or Apple's) can include it, if your phone's backup is turned on. You can add your licences, ratings and medical certificates in **Profile** whenever you're ready.
 
 <Aside type="tip" title="Already have a logbook on GitHub?">
 On a new phone, or another device, select **I already have a logbook on GitHub** under the form in place of filling it in, and follow [Sign in to the logbook](#sign-in-to-the-logbook).
@@ -70,7 +70,7 @@ On a new phone, or another device, select **I already have a logbook on GitHub**
 
 <Steps>
 
-1. Select the **+** button, at the bottom of the screen.
+1. Select the **+** button: at the bottom right of the screen on Android, or at the top right on an iPhone.
 
 2. Fill in the flight: the aircraft, where you flew from and to, when, and your flight time, take-offs and landings.
 
@@ -131,7 +131,7 @@ Keep the repository **private**, so that only you, and apps you allow, can see i
 
 4. Check that **Private** is chosen under **Choose visibility**.
 
-5. Don't add a README, a `.gitignore` file or a licence, and don't start from a template. The repository must be created empty.
+5. Don't add a README, a `.gitignore` file or a licence, and don't start from a template. The repository must be created empty. Leave **Choose hash algorithm** as it is (SHA-1): the logbook can't use a SHA-256 repository.
 
 6. Select **Create repository**.
 
@@ -213,9 +213,11 @@ If the logbook says **the code ran out before it was entered on GitHub**, the co
 
 ### The logbook says my repository already has something in it
 
-If **Connect GitHub** says that your repository **already has something in it, and nothing was changed**, the repository isn't empty: it was probably created with a README, or from a template. The logbook sends your logbook only to an empty repository, and leaves the one it found as it was.
+If **Connect GitHub** says that your repository **already has something in it, and nothing was changed**, the repository isn't empty. The logbook sends your logbook only to an empty repository, and leaves the one it found as it was.
 
-Create another repository as [Create your logbook repository](#create-your-logbook-repository) describes, with a different name if you keep the first one, or delete the first one: on its page on GitHub, select **Settings**, then at the bottom of the page **Delete this repository**. Then install the integration on the new repository in place of the old one, as described in [The logbook can't find my repository](#the-logbook-cant-find-my-repository), and select **Connect GitHub** again.
+**If the repository already holds your logbook, don't delete it.** It holds your records. If you set up the logbook on GitHub before, your `pilot-logbook-data` repository is probably that logbook. To use it on this device, sign in to it as [Sign in to the logbook](#sign-in-to-the-logbook) describes, with **I already have a logbook on GitHub** on a fresh install of the app.
+
+If the repository has nothing of yours in it, such as one created with a README or from a template, create another as [Create your logbook repository](#create-your-logbook-repository) describes, with a different name, or delete that one first: on its page on GitHub, select **Settings**, then at the bottom of the page **Delete this repository**. Then install the integration on the new repository in place of the old one, as described in [The logbook can't find my repository](#the-logbook-cant-find-my-repository), and select **Connect GitHub** again.
 
 ### The logbook says my repository is empty
 
