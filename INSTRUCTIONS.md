@@ -98,18 +98,20 @@ check the other. `quickstart.mdx` gets you started, `syncing.mdx` connects
 GitHub, and `troubleshooting.mdx` covers what goes wrong while connecting.
 
 The app links to the quickstart's root and to its
-`#add-the-pilot-logbook-github-integration`. Profile's Account links to the
-quickstart's root too, as **How to set up GitHub for your logbook**, though the
-GitHub steps are on the syncing page: the quickstart's "Already using the app?"
-note points there. That link should open the syncing page instead, once
-pilot-logbook changes it; the note can go then. That step is on the syncing page,
+`#add-the-pilot-logbook-github-integration`. That step is on the syncing page,
 so the quickstart keeps a short section with that heading which points to it:
 don't rename or remove it. Starlight can't redirect an anchor, because the
-part of a URL after `#` never reaches the server. Keep the syncing and
-troubleshooting pages' headings too (`#create-a-github-account`,
-`#create-your-logbook-repository`, `#add-the-pilot-logbook-github-integration`,
-`#connect-github-in-the-app`, `#sign-in-to-the-logbook`, and each problem on the
-troubleshooting page), since the pages link to each other by them.
+part of a URL after `#` never reaches the server.
+
+Profile's Account links to the syncing page's root, as **How to sync your
+logbook to GitHub**, once pilot-logbook#528 is in; until then it links to the
+quickstart's root, as **How to set up GitHub for your logbook**.
+
+Keep the syncing and troubleshooting pages' headings too
+(`#create-a-github-account`, `#create-your-logbook-repository`,
+`#add-the-pilot-logbook-github-integration`, `#connect-github-in-the-app`,
+`#sign-in-to-the-logbook`, and each problem on the troubleshooting page), since
+the pages link to each other by them.
 
 Starlight makes a heading's id from its text, so renaming a heading changes its
 anchor. MDX rejects a custom `{#id}` after a heading, and a raw `<h2 id="…">`
